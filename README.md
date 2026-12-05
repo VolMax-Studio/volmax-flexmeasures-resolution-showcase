@@ -60,7 +60,7 @@ The relation was also checked with the Z3 SMT solver on an **abstract model of t
 
 The Z3 result concerns the mathematics of the conversion, not the Python, pandas or timely-beliefs implementation. The implementation's behaviour is shown by the runtime cases above.
 
-An independent review of the study returned **VERIFIED WITH LIMITATIONS**.
+An internal adversarial review, conducted read-only by a separate AI agent within VolMax Studio Lab, returned **VERIFIED WITH LIMITATIONS**. This was not an external independent review or peer review.
 
 ## Limits of these conclusions
 
