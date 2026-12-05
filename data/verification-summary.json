@@ -1,0 +1,199 @@
+{
+  "description": "Public summary of the VolMax verification of FlexMeasures PandasReporter energy conversion. Values copied from frozen private evidence (22 Nov 2026); nothing re-executed.",
+  "upstream": {
+    "repository": "https://github.com/FlexMeasures/flexmeasures",
+    "license": "Apache-2.0",
+    "commit": "8d59a64c9c79135a8fdcc2596f38d6e317013e0b",
+    "component": "flexmeasures/data/models/reporting/pandas_reporter.py (PandasReporter.fetch_data)",
+    "issue": "https://github.com/FlexMeasures/flexmeasures/issues/2868"
+  },
+  "input": "constant 4.0 kW for 2 h (8.0 kWh), except C1-D",
+  "relation": "E_observed / E_expected = dt_sensor / dt_report (under energy-preserving resampling and nonzero expected energy)",
+  "runtime_cases": [
+    {
+      "id": "C1-A",
+      "kind": "counterexample",
+      "description": "60 min kW sensor, report resolution omitted (multi-sensor report with a 15 min price sensor, so the report resolution defaults to 15 min)",
+      "sensor_resolution": "60 min",
+      "report_resolution": "15 min",
+      "expected_total_kwh": 8.0,
+      "observed_total_kwh": 32.0,
+      "ratio": 4.0,
+      "expected_values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "observed_values": [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ],
+      "energy_consistent": false
+    },
+    {
+      "id": "C1-B",
+      "kind": "counterexample",
+      "description": "15 min kW sensor, report at 60 min",
+      "sensor_resolution": "15 min",
+      "report_resolution": "60 min",
+      "expected_total_kwh": 8.0,
+      "observed_total_kwh": 2.0,
+      "ratio": 0.25,
+      "expected_values": [
+        4.0,
+        4.0
+      ],
+      "observed_values": [
+        1.0,
+        1.0
+      ],
+      "energy_consistent": false
+    },
+    {
+      "id": "C1-C",
+      "kind": "counterexample",
+      "description": "30 min kW sensor, report at 60 min",
+      "sensor_resolution": "30 min",
+      "report_resolution": "60 min",
+      "expected_total_kwh": 8.0,
+      "observed_total_kwh": 4.0,
+      "ratio": 0.5,
+      "expected_values": [
+        4.0,
+        4.0
+      ],
+      "observed_values": [
+        2.0,
+        2.0
+      ],
+      "energy_consistent": false
+    },
+    {
+      "id": "C1-D",
+      "kind": "counterexample",
+      "description": "15 min kW sensor, non-uniform profile [0, 8, 0, 8, 0, 0, 0, 0] kW, report at 60 min",
+      "sensor_resolution": "15 min",
+      "report_resolution": "60 min",
+      "expected_total_kwh": 4.0,
+      "observed_total_kwh": 1.0,
+      "ratio": 0.25,
+      "expected_values": [
+        4.0,
+        0.0
+      ],
+      "observed_values": [
+        1.0,
+        0.0
+      ],
+      "energy_consistent": false
+    },
+    {
+      "id": "POS-CTRL-1",
+      "kind": "positive control",
+      "description": "15 min kW sensor, report at 15 min (same resolution)",
+      "sensor_resolution": "15 min",
+      "report_resolution": "15 min",
+      "expected_total_kwh": 8.0,
+      "observed_total_kwh": 8.0,
+      "ratio": 1.0,
+      "expected_values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "observed_values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "energy_consistent": true
+    },
+    {
+      "id": "POS-CTRL-2",
+      "kind": "positive control",
+      "description": "15 min kW sensor, output in MW at 60 min (unit prefix only)",
+      "sensor_resolution": "15 min",
+      "report_resolution": "60 min",
+      "expected_total_kwh": 8.0,
+      "observed_total_kwh": 8.0,
+      "ratio": 1.0,
+      "expected_values": [
+        0.004,
+        0.004
+      ],
+      "observed_values": [
+        0.004,
+        0.004
+      ],
+      "energy_consistent": true
+    },
+    {
+      "id": "CONTRAST-CTRL-3",
+      "kind": "positive control",
+      "description": "Same conversions through AggregatorReporter (after upstream PR #2648)",
+      "subcases": [
+        {
+          "conversion": "15m kW -> 60m kWh",
+          "expected_total_kwh": 8.0,
+          "observed_total_kwh": 8.0
+        },
+        {
+          "conversion": "60m kW -> 15m kWh",
+          "expected_total_kwh": 8.0,
+          "observed_total_kwh": 8.0
+        }
+      ],
+      "energy_consistent": true
+    }
+  ],
+  "formal_results": {
+    "solver": "Z3 5.4.1",
+    "scope": "abstract model of the power-to-energy conversion, not the Python/pandas implementation",
+    "statements": [
+      {
+        "statement": "Converting resampled power with the report duration conserves energy: E = P·T for all positive P, T and durations",
+        "result": "proved"
+      },
+      {
+        "statement": "Under energy-preserving resampling with nonzero expected energy, converting with the sensor duration conserves energy if and only if dt_sensor = dt_report; otherwise E_observed / E_expected = dt_sensor / dt_report",
+        "result": "proved"
+      },
+      {
+        "statement": "For any 15 min power profile of 8 values, hourly resampling with a 1 h duration conserves energy, while a 15 min duration gives exactly 0.25× the energy",
+        "result": "proved"
+      },
+      {
+        "statement": "Concrete instances matching the 4.00×, 0.25× and 0.50× cases exist and agree with the observed values",
+        "result": "confirmed"
+      }
+    ]
+  },
+  "environment": {
+    "python": "3.12.3",
+    "pandas": "2.3.3",
+    "pint": "0.26.2",
+    "timely_beliefs": "4.4.1"
+  },
+  "independent_review": "VERIFIED WITH LIMITATIONS"
+}

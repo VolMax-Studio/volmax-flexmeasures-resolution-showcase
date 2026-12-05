@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1080" viewBox="0 0 1800 1080">
+<rect width="1800" height="1080" fill="#101E2B"/>
+<rect x="64" y="49" width="8" height="29" rx="0" fill="#75E4CA"/>
+<text x="90" y="68.75" fill="#75E4CA" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700">VOLMAX STUDIO LAB</text>
+<text x="1180" y="67.01" fill="#BAC7D0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400">INDEPENDENT VERIFICATION / FlexMeasures</text>
+<text x="64" y="183.30" fill="#F5F3EC" font-family="DejaVu Sans, sans-serif" font-size="70" font-weight="700">The Energy Resolution Integrity Trap</text>
+<text x="68" y="255.70" fill="#BAC7D0" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="400">FlexMeasures PandasReporter  •  constant 4 kW for two hours  •  expected energy: 8 kWh</text>
+<rect x="64" y="310" width="400" height="250" rx="16" fill="#1B2C3B"/>
+<text x="88" y="350.22" fill="#BAC7D0" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">SENSOR → REPORT</text>
+<text x="88" y="388.54" fill="#F5F3EC" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700">15 min → 60 min</text>
+<text x="88" y="475.82" fill="#FFA68C" font-family="DejaVu Sans, sans-serif" font-size="58" font-weight="700">2 kWh</text>
+<text x="88" y="530.96" fill="#FFA68C" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700">0.25×</text>
+<rect x="488" y="310" width="400" height="250" rx="16" fill="#1B2C3B"/>
+<text x="512" y="350.22" fill="#BAC7D0" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">SENSOR → REPORT</text>
+<text x="512" y="388.54" fill="#F5F3EC" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700">30 min → 60 min</text>
+<text x="512" y="475.82" fill="#FFA68C" font-family="DejaVu Sans, sans-serif" font-size="58" font-weight="700">4 kWh</text>
+<text x="512" y="530.96" fill="#FFA68C" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700">0.50×</text>
+<rect x="912" y="310" width="400" height="250" rx="16" fill="#1B2C3B"/>
+<text x="936" y="350.22" fill="#BAC7D0" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">SENSOR → REPORT</text>
+<text x="936" y="388.54" fill="#F5F3EC" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700">60 min → 15 min</text>
+<text x="936" y="475.82" fill="#FFA68C" font-family="DejaVu Sans, sans-serif" font-size="58" font-weight="700">32 kWh</text>
+<text x="936" y="530.96" fill="#FFA68C" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700">4.00×</text>
+<rect x="1336" y="310" width="400" height="250" rx="16" fill="#1B2C3B"/>
+<text x="1360" y="350.22" fill="#BAC7D0" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">SENSOR → REPORT</text>
+<text x="1360" y="388.54" fill="#F5F3EC" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700">15 min → 15 min</text>
+<text x="1360" y="475.82" fill="#75E4CA" font-family="DejaVu Sans, sans-serif" font-size="58" font-weight="700">8 kWh</text>
+<text x="1360" y="530.96" fill="#75E4CA" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700">1.00×  control</text>
+<rect x="64" y="600" width="1672" height="150" rx="16" fill="#1B2C3B"/>
+<text x="90" y="656.60" fill="#75E4CA" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700">E_observed / E_expected  =  Δt_sensor / Δt_report</text>
+<text x="90" y="709.38" fill="#BAC7D0" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400">Under energy-preserving resampling (E_expected ≠ 0): power is resampled to Δt_report but converted with Δt_sensor.</text>
+<text x="68" y="808.17" fill="#F5F3EC" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">Relation proven with the Z3 SMT solver for an abstract model of the conversion (all positive durations).</text>
+<text x="68" y="844.17" fill="#F5F3EC" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">Observed in 4 runtime counterexamples; absent in 3 controls (same resolution, unit prefix only, AggregatorReporter).</text>
+<text x="68" y="896.59" fill="#BAC7D0" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400">Synthetic inputs on frozen commit 8d59a64c, database reads mocked. Frequency in production installations not established.</text>
+<text x="68" y="930.59" fill="#BAC7D0" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400">Reported upstream as FlexMeasures issue #2868 (open, not confirmed by maintainers as of 5 Dec 2026).</text>
+<rect x="64" y="970" width="1672" height="2" rx="0" fill="#3B5061"/>
+<text x="64" y="1009.80" fill="#BAC7D0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400">Independent review: VERIFIED WITH LIMITATIONS  •  Public summary derived from a private verification study, 22 Nov 2026</text>
+<text x="64" y="1045.80" fill="#BAC7D0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400">Values from frozen evidence  •  No experiment re-executed for this publication</text>
+</svg>
