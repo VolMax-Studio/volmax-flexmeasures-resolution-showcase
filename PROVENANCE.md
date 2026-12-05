@@ -11,4 +11,4 @@ This public summary was prepared on 5 December 2026. It contains no new results.
 
 Every number in `README.md`, the figure and `data/verification-summary.json` is copied from those two records. The case and formal-statement descriptions are summaries written for this package. The private repository and its evidence were not modified.
 
-**Deliberately not included:** the verification scripts and solver model, the preregistration, the provenance and test automation, raw execution evidence, the full independent review report, and the verification architecture. These remain private. As a result, this package is a results summary and not an independently reproducible verification package.
+**Deliberately not included:** the verification scripts and solver model, the preregistration, the provenance and test automation, raw execution evidence, the full internal adversarial review report, and the verification architecture. These remain private. As a result, this package is a results summary and not an independently reproducible verification package.
